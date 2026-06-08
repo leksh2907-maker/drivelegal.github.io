@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My History | DriveLegal AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .dash-wrap { max-width: 860px; margin: 110px auto 60px; padding: 0 24px; }
+        .dash-title { font-family: 'Syne',sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+        .dash-sub   { color: #64748b; margin-bottom: 40px; }
+        .q-card     { background: #0f172a; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+                      padding: 22px 26px; margin-bottom: 18px; transition: border-color 0.25s; }
+        .q-card:hover { border-color: #38bdf8; }
+        .q-question { font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+        .q-answer   { color: #94a3b8; font-size: 15px; line-height: 1.7; }
+        .q-meta     { font-size: 12px; color: #475569; margin-top: 12px; }
+        .empty      { text-align: center; padding: 80px 0; color: #475569; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><span>🛡️</span> DriveLegal AI</div>
+        <nav>
+            <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="/rules/"><i class="fa-solid fa-book"></i> Rules</a>
+            <a href="/logout/" style="color:#f43f5e">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+        </nav>
+    </header>
+
+    <div class="dash-wrap">
+        <h1 class="dash-title">Query History</h1>
+        <p class="dash-sub">Hello, {{ user.first_name }} — here are your last 50 questions.</p>
+
+        {% if queries %}
+            {% for q in queries %}
+            <div class="q-card">
+                <div class="q-question"><i class="fa-solid fa-circle-question" style="color:#38bdf8;margin-right:8px"></i>{{ q.question }}</div>
+                <div class="q-answer">{{ q.answer }}</div>
+                <div class="q-meta"><i class="fa-regular fa-clock"></i> {{ q.asked_at|date:"d M Y, H:i" }} &nbsp;|&nbsp; {{ q.language }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">No queries yet — ask the AI assistant something! 🚦</div>
+        {% endif %}
+    </div>
+</body>
+</html>

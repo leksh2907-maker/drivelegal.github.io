@@ -1,0 +1,207 @@
+/* ===================== AUTH MODAL ===================== */
+.nav-auth-btn {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #000;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nav-auth-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(56,189,248,0.4);
+}
+
+/* Overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 9000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+/* Box */
+.modal-box {
+    background: #0f172a;
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 24px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px; right: 18px;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #94a3b8;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.modal-close:hover {
+    background: rgba(244,63,94,0.2);
+    color: #f43f5e;
+}
+
+/* Tabs */
+.modal-tabs {
+    display: flex;
+    gap: 6px;
+    background: #1e293b;
+    border-radius: 50px;
+    padding: 5px;
+    margin-bottom: 28px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.25s;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #000;
+}
+
+/* Title */
+.modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+}
+
+.modal-sub {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+/* Field */
+.field-group {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.field-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #38bdf8;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    background: #1e293b;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    color: #f1f5f9;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.modal-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
+}
+
+.modal-input::placeholder { color: #475569; }
+
+/* Error */
+.auth-error {
+    font-size: 13px;
+    color: #f43f5e;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+/* Submit button */
+.modal-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.modal-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 24px rgba(56,189,248,0.4);
+}
+
+.modal-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Logged-in nav state */
+.nav-user-name {
+    font-size: 14px;
+    color: #38bdf8;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@media (max-width: 480px) {
+    .modal-box { padding: 28px 20px; margin: 0 16px; }
+}

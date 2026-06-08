@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>File a Complaint — DriveLegal AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #080c17;
+      --surface: #0f1623;
+      --card:    #131b2e;
+      --border:  #1a2640;
+      --accent:  #3b82f6;
+      --amber:   #f59e0b;
+      --green:   #10b981;
+      --danger:  #ef4444;
+      --purple:  #8b5cf6;
+      --text:    #cbd5e1;
+      --muted:   #4b6080;
+      --heading: #f1f5f9;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg); color:var(--text);
+      overflow-x:hidden; min-height:100vh;
+    }
+
+    /* Grid background */
+    body::before {
+      content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(59,130,246,.03)1px,transparent 1px),
+        linear-gradient(90deg,rgba(59,130,246,.03)1px,transparent 1px);
+      background-size:48px 48px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:sticky; top:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1rem 3rem;
+      background:rgba(8,12,23,.92); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+    .brand {
+      display:flex; align-items:center; gap:.5rem;
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size:1.2rem; color:var(--heading); text-decoration:none;
+    }
+    .brand em { color:var(--accent); font-style:normal; }
+    .nav-center { display:flex; gap:2rem; }
+    .nav-center a {
+      font-size:.88rem; font-weight:500; color:var(--muted);
+      text-decoration:none; transition:color .2s;
+    }
+    .nav-center a:hover { color:var(--heading); }
+    .nav-center a.active { color:var(--danger); }
+    .nav-right { display:flex; gap:.75rem; align-items:center; }
+    .btn-ghost {
+      padding:.42rem 1rem; border:1px solid var(--border); border-radius:8px;
+      background:none; color:var(--text); font-size:.85rem; font-weight:500;
+      cursor:pointer; text-decoration:none; transition:border-color .2s,color .2s;
+    }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-primary {
+      padding:.42rem 1.1rem; background:var(--accent); border:none;
+      border-radius:8px; color:#fff; font-size:.85rem; font-weight:600;
+      cursor:pointer; text-decoration:none; transition:background .2s,transform .15s;
+    }
+    .btn-primary:hover { background:#2563eb; transform:translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position:relative; z-index:1;
+      padding:4rem 2.5rem 3.5rem;
+      text-align:center; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(239,68,68,.1) 0%,transparent 70%);
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.3);
+      color:var(--danger); font-size:.75rem; font-weight:700;
+      padding:.3rem .9rem; border-radius:999px;
+      letter-spacing:.07em; text-transform:uppercase;
+      margin-bottom:1.4rem; animation:fadeDown .6s ease both;
+    }
+    .hero h1 {
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size:clamp(2rem,5vw,3.4rem);
+      color:var(--heading); line-height:1.15;
+      max-width:760px; margin:0 auto .9rem;
+      animation:fadeDown .65s .1s ease both;
+    }
+    .hero h1 .hl  { color:var(--danger); }
+    .hero h1 .hl2 { color:var(--accent); }
+    .hero-sub {
+      max-width:580px; margin:0 auto 2rem;
+      color:var(--muted); font-size:1rem; line-height:1.75;
+      animation:fadeDown .65s .2s ease both;
+    }
+
+    /* Type selector cards */
+    .type-selector {
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+      max-width:900px; margin:0 auto;
+      animation:fadeDown .65s .3s ease both;
+    }
+    .type-card {
+      background:var(--card); border:2px solid var(--border);
+      border-radius:16px; padding:1.4rem 1.8rem;
+      cursor:pointer; flex:1; min-width:200px; max-width:260px;
+      transition:border-color .2s, transform .2s, background .2s;
+      text-align:left;
+    }
+    .type-card:hover { transform:translateY(-3px); }
+    .type-card.selected { transform:translateY(-3px); }
+    .type-card.against-public.selected  { border-color:var(--amber); background:rgba(245,158,11,.06); }
+    .type-card.against-police.selected  { border-color:var(--danger); background:rgba(239,68,68,.06); }
+    .type-card.road-hazard.selected     { border-color:var(--accent); background:rgba(59,130,246,.06); }
+    .type-card:hover.against-public  { border-color:var(--amber); }
+    .type-card:hover.against-police  { border-color:var(--danger); }
+    .type-card:hover.road-hazard     { border-color:var(--accent); }
+    .type-icon {
+      font-size:1.8rem; margin-bottom:.7rem; display:block;
+    }
+    .type-card h3 {
+      font-family:'Syne',sans-serif; font-weight:700;
+      font-size:.95rem; color:var(--heading); margin-bottom:.35rem;
+    }
+    .type-card p { font-size:.78rem; color:var(--muted); line-height:1.5; }
+    .type-check {
+      display:none; margin-top:.8rem;
+      font-size:.75rem; font-weight:700; letter-spacing:.04em;
+    }
+    .against-public  .type-check { color:var(--amber); }
+    .against-police  .type-check { color:var(--danger); }
+    .road-hazard     .type-check { color:var(--accent); }
+    .type-card.selected .type-check { display:block; }
+
+    /* ── MAIN LAYOUT ── */
+    .main-wrap {
+      position:relative; z-index:1;
+      max-width:1100px; margin:0 auto;
+      padding:3rem 2.5rem 5rem;
+      display:grid; grid-template-columns:1fr 360px;
+      gap:2rem; align-items:start;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:20px; overflow:hidden;
+    }
+    .form-header {
+      padding:1.5rem 1.8rem; border-bottom:1px solid var(--border);
+      display:flex; align-items:center; gap:1rem;
+    }
+    .form-header-icon {
+      width:42px; height:42px; border-radius:12px;
+      background:rgba(239,68,68,.12);
+      display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+    }
+    .form-header h2 {
+      font-family:'Syne',sans-serif; font-weight:700;
+      font-size:1.1rem; color:var(--heading);
+    }
+    .form-header p { font-size:.8rem; color:var(--muted); margin-top:.15rem; }
+
+    /* Steps indicator */
+    .steps-bar {
+      display:flex; align-items:center;
+      padding:1.2rem 1.8rem; border-bottom:1px solid var(--border);
+      gap:0;
+    }
+    .step-item {
+      display:flex; align-items:center; gap:.5rem; flex:1;
+    }
+    .step-item:last-child { flex:none; }
+    .step-num {
+      width:28px; height:28px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:.75rem; font-weight:700; flex-shrink:0;
+      background:var(--surface); border:1px solid var(--border);
+      color:var(--muted); transition:all .3s;
+    }
+    .step-num.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .step-num.done   { background:var(--green);  border-color:var(--green);  color:#fff; }
+    .step-label { font-size:.75rem; font-weight:600; color:var(--muted); transition:color .3s; }
+    .step-label.active { color:var(--accent); }
+    .step-label.done   { color:var(--green); }
+    .step-line { flex:1; height:1px; background:var(--border); margin:0 .5rem; transition:background .3s; }
+    .step-line.done { background:var(--green); }
+
+    /* Form body */
+    .form-body { padding:2rem 1.8rem; }
+
+    /* Step panels */
+    .step-panel { display:none; }
+    .step-panel.active { display:block; animation:fadeUp .3s ease; }
+
+    .field-group { margin-bottom:1.3rem; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.3rem; }
+    .field-group label, .field-row .field-group label {
+      display:block; font-size:.76rem; font-weight:700; color:var(--muted);
+      text-transform:uppercase; letter-spacing:.06em; margin-bottom:.45rem;
+    }
+    .required-star { color:var(--danger); margin-left:.2rem; }
+
+    input[type=text], input[type=email], input[type=tel],
+    input[type=date], input[type=time], select, textarea {
+      width:100%; padding:.72rem 1rem;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:10px; color:var(--text);
+      font-family:'DM Sans',sans-serif; font-size:.9rem;
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+    }
+    input[type=text]:focus, input[type=email]:focus,
+    input[type=tel]:focus, input[type=date]:focus,
+    input[type=time]:focus, select:focus, textarea:focus {
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(59,130,246,.12);
+    }
+    input.error, select.error, textarea.error {
+      border-color:var(--danger);
+      box-shadow:0 0 0 3px rgba(239,68,68,.1);
+    }
+    select {
+      appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234b6080' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right .9rem center; padding-right:2.2rem;
+    }
+    textarea { resize:vertical; min-height:110px; line-height:1.6; }
+    .field-hint { font-size:.73rem; color:var(--muted); margin-top:.35rem; }
+    .field-error { font-size:.73rem; color:var(--danger); margin-top:.35rem; display:none; }
+    .field-error.show { display:block; }
+
+    /* Severity picker */
+    .severity-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin-top:.5rem; }
+    .sev-btn {
+      padding:.65rem .5rem; border-radius:10px; cursor:pointer;
+      border:1px solid var(--border); background:var(--surface);
+      text-align:center; font-size:.78rem; font-weight:600; color:var(--muted);
+      transition:all .2s;
+    }
+    .sev-btn .sev-icon { font-size:1.2rem; display:block; margin-bottom:.3rem; }
+    .sev-btn:hover { border-color:var(--muted); color:var(--text); }
+    .sev-btn.selected-low    { border-color:var(--green);  background:rgba(16,185,129,.1);  color:var(--green);  }
+    .sev-btn.selected-medium { border-color:var(--amber);  background:rgba(245,158,11,.1);  color:var(--amber);  }
+    .sev-btn.selected-high   { border-color:var(--danger); background:rgba(239,68,68,.1);   color:var(--danger); }
+
+    /* File upload */
+    .upload-area {
+      border:2px dashed var(--border); border-radius:12px;
+      padding:1.6rem; text-align:center; cursor:pointer;
+      transition:border-color .2s, background .2s;
+      position:relative;
+    }
+    .upload-area:hover { border-color:var(--accent); background:rgba(59,130,246,.04); }
+    .upload-area input[type=file] {
+      position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;
+    }
+    .upload-icon { font-size:2rem; display:block; margin-bottom:.5rem; }
+    .upload-label { font-size:.88rem; font-weight:600; color:var(--text); display:block; }
+    .upload-hint  { font-size:.75rem; color:var(--muted); margin-top:.3rem; display:block; }
+    .upload-files { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
+    .upload-tag {
+      display:inline-flex; align-items:center; gap:.4rem;
+      background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.25);
+      border-radius:6px; padding:.25rem .65rem;
+      font-size:.75rem; color:var(--accent);
+    }
+    .upload-tag button { background:none; border:none; color:var(--muted); cursor:pointer; font-size:.8rem; line-height:1; }
+    .upload-tag button:hover { color:var(--danger); }
+
+    /* Anonymous toggle */
+    .toggle-row {
+      display:flex; align-items:center; justify-content:space-between;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:12px; padding:1rem 1.2rem; margin-bottom:1.3rem;
+    }
+    .toggle-info h4 { font-size:.9rem; font-weight:600; color:var(--heading); }
+    .toggle-info p  { font-size:.78rem; color:var(--muted); margin-top:.2rem; }
+    .toggle-switch {
+      width:44px; height:24px; border-radius:999px;
+      background:var(--border); position:relative;
+      cursor:pointer; flex-shrink:0; transition:background .25s;
+    }
+    .toggle-switch.on { background:var(--accent); }
+    .toggle-switch::after {
+      content:''; position:absolute;
+      top:3px; left:3px; width:18px; height:18px;
+      border-radius:50%; background:#fff;
+      transition:transform .25s;
+    }
+    .toggle-switch.on::after { transform:translateX(20px); }
+
+    /* Consent checkbox */
+    .checkbox-row {
+      display:flex; align-items:flex-start; gap:.75rem;
+      margin-bottom:1rem;
+    }
+    .checkbox-row input[type=checkbox] {
+      width:18px; height:18px; flex-shrink:0; margin-top:.15rem;
+      accent-color:var(--accent); cursor:pointer;
+    }
+    .checkbox-row label { font-size:.83rem; color:var(--text); line-height:1.55; cursor:pointer; }
+    .checkbox-row label a { color:var(--accent); text-decoration:none; }
+
+    /* Nav buttons */
+    .form-nav {
+      display:flex; gap:.8rem; padding:1.4rem 1.8rem;
+      border-top:1px solid var(--border);
+    }
+    .btn-back {
+      padding:.75rem 1.4rem; background:none;
+      border:1px solid var(--border); border-radius:12px;
+      color:var(--text); font-family:'Syne',sans-serif;
+      font-weight:600; font-size:.9rem; cursor:pointer;
+      transition:border-color .2s,color .2s;
+    }
+    .btn-back:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-next {
+      flex:1; padding:.75rem;
+      background:var(--accent); border:none; border-radius:12px;
+      color:#fff; font-family:'Syne',sans-serif;
+      font-weight:700; font-size:.95rem; cursor:pointer;
+      transition:background .2s, transform .15s;
+      display:flex; align-items:center; justify-content:center; gap:.5rem;
+    }
+    .btn-next:hover { background:#2563eb; transform:translateY(-1px); }
+    .btn-next.danger { background:var(--danger); }
+    .btn-next.danger:hover { background:#dc2626; }
+    .btn-next:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+    /* Progress bar */
+    .progress-bar-wrap {
+      height:3px; background:var(--surface);
+    }
+    .progress-bar {
+      height:3px; background:var(--accent);
+      transition:width .4s ease;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display:flex; flex-direction:column; gap:1rem; }
+
+    .sidebar-card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:16px; padding:1.4rem;
+    }
+    .sidebar-card h3 {
+      font-family:'Syne',sans-serif; font-weight:700;
+      font-size:.95rem; color:var(--heading); margin-bottom:1rem;
+      display:flex; align-items:center; gap:.5rem;
+    }
+    .info-list { list-style:none; display:grid; gap:.7rem; }
+    .info-list li {
+      display:flex; align-items:flex-start; gap:.6rem;
+      font-size:.82rem; color:var(--text); line-height:1.5;
+    }
+    .info-list li::before {
+      content:'→'; color:var(--accent); font-weight:700; flex-shrink:0; margin-top:.05rem;
+    }
+
+    /* Emergency contacts */
+    .contact-list { display:grid; gap:.7rem; }
+    .contact-item {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:10px; padding:.75rem .9rem;
+      display:flex; align-items:center; gap:.8rem;
+    }
+    .contact-icon {
+      width:34px; height:34px; border-radius:9px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center; font-size:1rem;
+    }
+    .contact-icon.red   { background:rgba(239,68,68,.12); }
+    .contact-icon.blue  { background:rgba(59,130,246,.12); }
+    .contact-icon.amber { background:rgba(245,158,11,.12); }
+    .contact-icon.green { background:rgba(16,185,129,.12); }
+    .contact-info h5 { font-size:.85rem; font-weight:600; color:var(--heading); }
+    .contact-info span { font-size:.78rem; color:var(--accent); font-weight:700; }
+
+    /* Recent complaints tracker */
+    .tracker-list { display:grid; gap:.65rem; }
+    .tracker-item {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:10px; padding:.75rem .9rem;
+      display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+    }
+    .tracker-left h5 { font-size:.82rem; font-weight:600; color:var(--heading); }
+    .tracker-left span { font-size:.73rem; color:var(--muted); }
+    .tracker-badge {
+      font-size:.68rem; font-weight:700; padding:.2rem .55rem;
+      border-radius:999px; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap;
+    }
+    .badge-pending  { background:rgba(245,158,11,.15); color:var(--amber); }
+    .badge-review   { background:rgba(59,130,246,.15);  color:var(--accent); }
+    .badge-resolved { background:rgba(16,185,129,.15);  color:var(--green); }
+
+    /* ── SUCCESS SCREEN ── */
+    .success-screen {
+      display:none; position:fixed; inset:0; z-index:500;
+      background:rgba(8,12,23,.96); backdrop-filter:blur(16px);
+      flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:2rem;
+    }
+    .success-screen.show { display:flex; animation:fadeUp .4s ease; }
+    .success-orb {
+      width:90px; height:90px; border-radius:50%; margin-bottom:1.5rem;
+      background:radial-gradient(circle at 35% 35%, #34d399, #10b981 60%, #059669);
+      display:flex; align-items:center; justify-content:center; font-size:2.4rem;
+      box-shadow:0 0 0 16px rgba(16,185,129,.12), 0 0 0 32px rgba(16,185,129,.06);
+      animation:successPulse 2s ease-in-out infinite;
+    }
+    @keyframes successPulse {
+      0%,100%{box-shadow:0 0 0 16px rgba(16,185,129,.12),0 0 0 32px rgba(16,185,129,.06)}
+      50%    {box-shadow:0 0 0 20px rgba(16,185,129,.18),0 0 0 40px rgba(16,185,129,.08)}
+    }
+    .success-screen h2 {
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size:2rem; color:var(--heading); margin-bottom:.6rem;
+    }
+    .success-screen p { color:var(--muted); max-width:420px; line-height:1.7; margin-bottom:.5rem; }
+    .complaint-id {
+      display:inline-block; font-family:monospace; font-size:1rem;
+      font-weight:700; color:var(--accent);
+      background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.25);
+      padding:.4rem 1rem; border-radius:8px; margin:1rem 0;
+    }
+    .success-actions { display:flex; gap:.8rem; margin-top:1.5rem; flex-wrap:wrap; justify-content:center; }
+    .btn-outline-green {
+      padding:.7rem 1.4rem; background:none;
+      border:1px solid var(--green); border-radius:10px;
+      color:var(--green); font-family:'Syne',sans-serif;
+      font-weight:600; font-size:.9rem; cursor:pointer; text-decoration:none;
+      transition:background .2s;
+    }
+    .btn-outline-green:hover { background:rgba(16,185,129,.1); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(14px)}  to{opacity:1;transform:translateY(0)} }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .main-wrap { grid-template-columns:1fr; }
+      .sidebar { order:-1; }
+      nav { padding:1rem 1.4rem; }
+      .nav-center { display:none; }
+      .hero { padding:3rem 1.4rem 2.5rem; }
+    }
+    @media(max-width:580px){
+      .type-selector { flex-direction:column; align-items:center; }
+      .type-card { max-width:100%; }
+      .field-row { grid-template-columns:1fr; }
+      .severity-grid { grid-template-columns:1fr 1fr 1fr; }
+      .main-wrap { padding:2rem 1.2rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="brand" href="/">🛡️ Drive<em>Legal</em> AI</a>
+  <div class="nav-center">
+    <a href="/" class="active">Home</a>
+    <a href="#calculator">Fine Calculator</a>
+    <a href="#chat">Ask AI</a>
+    <a href="/complaint/" class="active">File Complaint</a>
+    <a href="/rules/">Rules</a>
+  </div>
+  <div class="nav-right">
+    <a class="btn-ghost" href="#">Sign In</a>
+    <a class="btn-primary" href="#">Sign Up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚨 Citizen Complaint Portal</div>
+  <h1>Report a <span class="hl">Violation</span> or<br/><span class="hl2">Police Misconduct</span></h1>
+  <p class="hero-sub">Raise a complaint against road safety violations by the public, or report inappropriate conduct by traffic officials — every complaint is tracked and forwarded to the right authority.</p>
+
+  <!-- Type selector -->
+  <div class="type-selector">
+    <div class="type-card against-public" onclick="selectType('against-public',this)">
+      <span class="type-icon">🚗</span>
+      <h3>Road Violation</h3>
+      <p>Someone breaking traffic rules — speeding, drunk driving, signal jumping, wrong side etc.</p>
+      <span class="type-check">✔ Selected</span>
+    </div>
+    <div class="type-card against-police" onclick="selectType('against-police',this)">
+      <span class="type-icon">👮</span>
+      <h3>Police Misconduct</h3>
+      <p>Traffic official demanding bribe, charging excess fine, harassment, or illegal vehicle seizure.</p>
+      <span class="type-check">✔ Selected</span>
+    </div>
+    <div class="type-card road-hazard" onclick="selectType('road-hazard',this)">
+      <span class="type-icon">⚠️</span>
+      <h3>Road Hazard</h3>
+      <p>Dangerous road condition — potholes, broken signals, missing signage, illegal speed breakers.</p>
+      <span class="type-check">✔ Selected</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+
+  <!-- FORM CARD -->
+  <div class="form-card">
+    <!-- Progress bar -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:33%"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="form-header">
+      <div class="form-header-icon" id="formHeaderIcon">🚨</div>
+      <div>
+        <h2 id="formHeaderTitle">Complaint Details</h2>
+        <p id="formHeaderSub">Fill in the information about the incident</p>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-bar">
+      <div class="step-item">
+        <div class="step-num active" id="sn1">1</div>
+        <span class="step-label active" id="sl1">Incident</span>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-item">
+        <div class="step-num" id="sn2">2</div>
+        <span class="step-label" id="sl2">Details</span>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-item">
+        <div class="step-num" id="sn3">3</div>
+        <span class="step-label" id="sl3">Evidence</span>
+      </div>
+      <div class="step-line" id="line3"></div>
+      <div class="step-item">
+        <div class="step-num" id="sn4">4</div>
+        <span class="step-label" id="sl4">Submit</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Incident Info -->
+    <div class="form-body">
+      <div class="step-panel active" id="step1">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Complaint Type <span class="required-star">*</span></label>
+            <select id="complaintType">
+              <option value="">— Select type —</option>
+              <optgroup label="Road Violations">
+                <option value="drunk-driving">Drunk Driving</option>
+                <option value="speeding">Over Speeding</option>
+                <option value="signal-jump">Red Signal Jumping</option>
+                <option value="wrong-side">Wrong Side Driving</option>
+                <option value="no-helmet">No Helmet / Seatbelt</option>
+                <option value="dangerous">Dangerous / Rash Driving</option>
+                <option value="triple">Triple Riding</option>
+                <option value="racing">Road Racing / Stunts</option>
+                <option value="mobile-driving">Mobile While Driving</option>
+              </optgroup>
+              <optgroup label="Police Misconduct">
+                <option value="bribe">Bribe / Illegal Collection</option>
+                <option value="excess-fine">Excess Fine Charged</option>
+                <option value="harassment">Verbal / Physical Harassment</option>
+                <option value="illegal-seizure">Illegal Vehicle Seizure</option>
+                <option value="no-receipt">Fine Without Receipt</option>
+                <option value="false-challan">False Challan Issued</option>
+              </optgroup>
+              <optgroup label="Road Hazards">
+                <option value="pothole">Dangerous Pothole</option>
+                <option value="broken-signal">Broken / Dark Traffic Signal</option>
+                <option value="missing-sign">Missing Road Sign / Divider</option>
+                <option value="illegal-speedbreaker">Illegal Speed Breaker</option>
+                <option value="encroachment">Road Encroachment</option>
+              </optgroup>
+            </select>
+            <div class="field-error" id="err-type">Please select a complaint type.</div>
+          </div>
+          <div class="field-group">
+            <label>Incident Date <span class="required-star">*</span></label>
+            <input type="date" id="incidentDate"/>
+            <div class="field-error" id="err-date">Please select the incident date.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Incident Time</label>
+            <input type="time" id="incidentTime"/>
+          </div>
+          <div class="field-group">
+            <label>State <span class="required-star">*</span></label>
+            <select id="incidentState" onchange="populateCity()">
+              <option value="">— Select state —</option>
+              <option value="tn">Tamil Nadu</option>
+              <option value="mh">Maharashtra</option>
+              <option value="ka">Karnataka</option>
+              <option value="dl">Delhi NCT</option>
+              <option value="kl">Kerala</option>
+              <option value="ap">Andhra Pradesh</option>
+              <option value="ts">Telangana</option>
+              <option value="gj">Gujarat</option>
+              <option value="up">Uttar Pradesh</option>
+              <option value="wb">West Bengal</option>
+              <option value="pb">Punjab</option>
+              <option value="rj">Rajasthan</option>
+            </select>
+            <div class="field-error" id="err-state">Please select the state.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>City / District <span class="required-star">*</span></label>
+            <select id="incidentCity">
+              <option value="">— Select state first —</option>
+            </select>
+            <div class="field-error" id="err-city">Please select the city.</div>
+          </div>
+          <div class="field-group">
+            <label>Exact Location / Landmark</label>
+            <input type="text" id="landmark" placeholder="e.g. Anna Salai near DMS Junction"/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Severity of Incident <span class="required-star">*</span></label>
+          <div class="severity-grid">
+            <div class="sev-btn" onclick="setSeverity('low',this)">
+              <span class="sev-icon">🟡</span> Low
+            </div>
+            <div class="sev-btn" onclick="setSeverity('medium',this)">
+              <span class="sev-icon">🟠</span> Medium
+            </div>
+            <div class="sev-btn" onclick="setSeverity('high',this)">
+              <span class="sev-icon">🔴</span> High
+            </div>
+          </div>
+          <div class="field-error" id="err-severity">Please select the severity level.</div>
+          <input type="hidden" id="severityVal"/>
+        </div>
+      </div>
+
+      <!-- STEP 2: Details -->
+      <div class="step-panel" id="step2">
+        <div id="vehicleSection">
+          <div class="field-row">
+            <div class="field-group">
+              <label>Vehicle Number (if applicable)</label>
+              <input type="text" id="vehicleNum" placeholder="e.g. TN 01 AB 1234"/>
+              <div class="field-hint">Enter the offending vehicle's registration number</div>
+            </div>
+            <div class="field-group">
+              <label>Vehicle Type</label>
+              <select id="vehicleType">
+                <option value="">— Select —</option>
+                <option>Two-Wheeler (Bike/Scooter)</option>
+                <option>Three-Wheeler (Auto)</option>
+                <option>Car / Jeep / Van</option>
+                <option>Taxi / Cab</option>
+                <option>Bus (Private)</option>
+                <option>Bus (Government)</option>
+                <option>Truck / Lorry</option>
+                <option>Mini Truck</option>
+                <option>Police Vehicle</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="officerSection" style="display:none">
+          <div class="field-row">
+            <div class="field-group">
+              <label>Officer Badge / ID Number</label>
+              <input type="text" id="officerBadge" placeholder="e.g. TN/MTC/4521"/>
+              <div class="field-hint">Found on the officer's uniform or challan receipt</div>
+            </div>
+            <div class="field-group">
+              <label>Police Station / Beat</label>
+              <input type="text" id="policeStation" placeholder="e.g. Egmore Traffic Police"/>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Fine Amount Demanded (₹)</label>
+              <input type="text" id="fineAmount" placeholder="e.g. 2000"/>
+            </div>
+            <div class="field-group">
+              <label>Legal Fine Amount (₹)</label>
+              <input type="text" id="legalFine" placeholder="e.g. 1000"/>
+              <div class="field-hint">Check our Fine Calculator for correct amount</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Describe the Incident <span class="required-star">*</span></label>
+          <textarea id="description" placeholder="Describe exactly what happened — what you saw, what was said, what rule was violated, how the official behaved..."></textarea>
+          <div class="field-error" id="err-desc">Please describe the incident (minimum 30 characters).</div>
+          <div class="field-hint">Be specific: include time, sequence of events, and any witnesses present.</div>
+        </div>
+
+        <div class="field-group">
+          <label>Witnesses (if any)</label>
+          <input type="text" id="witnesses" placeholder="Number of witnesses or names (optional)"/>
+        </div>
+
+        <div class="field-group">
+          <label>Preferred Authority to Forward</label>
+          <select id="authority">
+            <option value="auto">Auto-select (Recommended)</option>
+            <option value="commissioner">Traffic Commissioner Office</option>
+            <option value="vigilance">Police Vigilance Dept.</option>
+            <option value="rtto">Regional Transport Officer (RTO)</option>
+            <option value="municipal">Municipal Corporation</option>
+            <option value="nhrc">National Human Rights Commission</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STEP 3: Evidence -->
+      <div class="step-panel" id="step3">
+        <div class="field-group">
+          <label>Upload Evidence (Photos / Videos)</label>
+          <div class="upload-area" id="uploadArea">
+            <input type="file" id="fileInput" multiple accept="image/*,video/*" onchange="handleFiles(this)"/>
+            <span class="upload-icon">📎</span>
+            <span class="upload-label">Drag & drop or click to upload</span>
+            <span class="upload-hint">JPEG, PNG, MP4, MOV — Max 10MB each · Up to 5 files</span>
+          </div>
+          <div class="upload-files" id="fileList"></div>
+          <div class="field-hint" style="margin-top:.5rem">Photos of the vehicle, officer uniform, location, or any document help strengthen your complaint.</div>
+        </div>
+
+        <div class="field-group" style="margin-top:1.4rem">
+          <label>Additional Proof / Reference</label>
+          <input type="text" id="refNumber" placeholder="Challan No., FIR No., Dashcam timestamp etc."/>
+          <div class="field-hint">Any reference number or timestamp from dashcam footage helps track the case.</div>
+        </div>
+
+        <div class="field-group">
+          <label>Your Dashcam / CCTV Footage Available?</label>
+          <select id="footageAvail">
+            <option value="no">No footage available</option>
+            <option value="dashcam">Yes — Dashcam footage</option>
+            <option value="phone">Yes — Recorded on phone</option>
+            <option value="cctv">Yes — CCTV (public / shop)</option>
+            <option value="witness-video">Yes — Witness video</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STEP 4: Your Info + Submit -->
+      <div class="step-panel" id="step4">
+        <!-- Anonymous toggle -->
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <h4>🕵️ Submit Anonymously</h4>
+            <p>Your identity will be hidden from the accused. Authorities will still have access for verification.</p>
+          </div>
+          <div class="toggle-switch" id="anonToggle" onclick="toggleAnon()"></div>
+        </div>
+
+        <div id="identitySection">
+          <div class="field-row">
+            <div class="field-group">
+              <label>Full Name <span class="required-star">*</span></label>
+              <input type="text" id="yourName" placeholder="Your full name"/>
+              <div class="field-error" id="err-name">Please enter your name.</div>
+            </div>
+            <div class="field-group">
+              <label>Mobile Number <span class="required-star">*</span></label>
+              <input type="tel" id="yourPhone" placeholder="10-digit mobile number"/>
+              <div class="field-error" id="err-phone">Please enter a valid 10-digit mobile number.</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Email Address</label>
+              <input type="email" id="yourEmail" placeholder="For complaint status updates (optional)"/>
+            </div>
+            <div class="field-group">
+              <label>Your Aadhaar Last 4 Digits</label>
+              <input type="text" id="aadhaar" maxlength="4" placeholder="XXXX (for verification only)"/>
+              <div class="field-hint">Optional — helps verify identity if case goes to tribunal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary box -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.3rem">
+          <p style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.8rem">📋 Complaint Summary</p>
+          <div id="summaryContent" style="font-size:.85rem;color:var(--text);line-height:1.8"></div>
+        </div>
+
+        <!-- Consent -->
+        <div class="checkbox-row">
+          <input type="checkbox" id="consent1"/>
+          <label for="consent1">I confirm that the information provided is true and accurate to the best of my knowledge. I understand that filing a false complaint is a punishable offence under Section 182 IPC.</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="consent2"/>
+          <label for="consent2">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of DriveLegal AI. My complaint may be shared with relevant government authorities for action.</label>
+        </div>
+        <div class="field-error" id="err-consent">Please check both consent boxes to proceed.</div>
+      </div>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="form-nav" id="formNav">
+      <button class="btn-back" id="btnBack" onclick="prevStep()" style="display:none">← Back</button>
+      <button class="btn-next" id="btnNext" onclick="nextStep()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Emergency Contacts -->
+    <div class="sidebar-card">
+      <h3>🆘 Emergency & Complaint Contacts</h3>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon red">🚨</div>
+          <div class="contact-info"><h5>Police Emergency</h5><span>100</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon blue">🚦</div>
+          <div class="contact-info"><h5>Traffic Control Room</h5><span>103</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon amber">📞</div>
+          <div class="contact-info"><h5>Road Accident Helpline</h5><span>1073</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon green">🏥</div>
+          <div class="contact-info"><h5>Ambulance</h5><span>108</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon blue">📱</div>
+          <div class="contact-info"><h5>National Helpline (MHA)</h5><span>112</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon amber">⚖️</div>
+          <div class="contact-info"><h5>Human Rights Commission</h5><span>14433</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What happens next -->
+    <div class="sidebar-card">
+      <h3>⚡ What Happens Next?</h3>
+      <ul class="info-list">
+        <li>Your complaint gets a unique tracking ID within seconds of submission</li>
+        <li>Auto-forwarded to the correct authority based on complaint type and location</li>
+        <li>Traffic Police / RTO acknowledges within 48 hours for urgent cases</li>
+        <li>You receive SMS/email updates at every stage of the review</li>
+        <li>Serious violations escalate to the Commissioner or Vigilance Department</li>
+      </ul>
+    </div>
+
+    <!-- Your Rights -->
+    <div class="sidebar-card">
+      <h3>⚖️ Your Rights as a Complainant</h3>
+      <ul class="info-list">
+        <li>You have the right to demand a receipt for any fine paid on the spot</li>
+        <li>Police cannot seize your vehicle without a court order or valid reason under MV Act</li>
+        <li>You can refuse to pay fine on the spot — it can be paid online via echallan.parivahan.gov.in</li>
+        <li>Any fine above the notified amount is illegal — you can file a complaint immediately</li>
+        <li>You have the right to remain silent and not self-incriminate</li>
+        <li>Anonymous complaints are fully protected under the Whistle Blowers Protection Act 2014</li>
+      </ul>
+    </div>
+
+    <!-- Recent Complaints -->
+    <div class="sidebar-card">
+      <h3>📊 Recent Community Complaints</h3>
+      <div class="tracker-list">
+        <div class="tracker-item">
+          <div class="tracker-left">
+            <h5>Excess fine — Anna Salai</h5>
+            <span>Chennai · 2 hours ago</span>
+          </div>
+          <span class="tracker-badge badge-review">In Review</span>
+        </div>
+        <div class="tracker-item">
+          <div class="tracker-left">
+            <h5>Drunk driving — ECR</h5>
+            <span>Chennai · 5 hours ago</span>
+          </div>
+          <span class="tracker-badge badge-resolved">Resolved</span>
+        </div>
+        <div class="tracker-item">
+          <div class="tracker-left">
+            <h5>Pothole — Mount Road</h5>
+            <span>Chennai · 1 day ago</span>
+          </div>
+          <span class="tracker-badge badge-pending">Pending</span>
+        </div>
+        <div class="tracker-item">
+          <div class="tracker-left">
+            <h5>Signal jumping — Egmore</h5>
+            <span>Chennai · 1 day ago</span>
+          </div>
+          <span class="tracker-badge badge-resolved">Resolved</span>
+        </div>
+        <div class="tracker-item">
+          <div class="tracker-left">
+            <h5>Bribe demand — Tambaram</h5>
+            <span>Chennai · 2 days ago</span>
+          </div>
+          <span class="tracker-badge badge-review">In Review</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="successScreen">
+  <div class="success-orb">✅</div>
+  <h2>Complaint Filed Successfully!</h2>
+  <p>Your complaint has been recorded and forwarded to the appropriate authority. You will receive updates via SMS and email.</p>
+  <p style="margin-top:.3rem">Your complaint reference ID:</p>
+  <div class="complaint-id" id="complaintIdDisplay">DL-2026-000000</div>
+  <p style="font-size:.82rem;color:var(--muted)">Save this ID to track your complaint status.</p>
+  <div class="success-actions">
+    <a href="/" class="btn-outline-green">🏠 Back to Home</a>
+    <button class="btn-outline-green" onclick="resetForm()">📋 File Another</button>
+    <button class="btn-outline-green" onclick="copyId()">📋 Copy ID</button>
+  </div>
+</div>
+
+<script>
+/* ── Type selector ── */
+let selectedType = 'against-public';
+function selectType(type, el) {
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedType = type;
+  updateFormForType();
+}
+// default select first
+document.querySelector('.type-card.against-public').classList.add('selected');
+
+function updateFormForType() {
+  const vSec = document.getElementById('vehicleSection');
+  const oSec = document.getElementById('officerSection');
+  const icon = document.getElementById('formHeaderIcon');
+  const title = document.getElementById('formHeaderTitle');
+  const sub   = document.getElementById('formHeaderSub');
+  if (selectedType === 'against-police') {
+    vSec.style.display='none'; oSec.style.display='block';
+    icon.textContent='👮'; title.textContent='Police Misconduct Report';
+    sub.textContent='Report inappropriate traffic official behaviour';
+  } else if (selectedType === 'road-hazard') {
+    vSec.style.display='none'; oSec.style.display='none';
+    icon.textContent='⚠️'; title.textContent='Road Hazard Report';
+    sub.textContent='Report dangerous road conditions';
+  } else {
+    vSec.style.display='block'; oSec.style.display='none';
+    icon.textContent='🚗'; title.textContent='Road Violation Report';
+    sub.textContent='Report traffic rule violations by the public';
+  }
+}
+
+/* ── City population ── */
+const cityMap = {
+  tn:['Chennai','Coimbatore','Madurai','Salem','Trichy','Tirunelveli','Vellore'],
+  mh:['Mumbai','Pune','Nagpur','Nashik','Aurangabad','Thane'],
+  ka:['Bengaluru','Mysuru','Hubli','Mangaluru','Belagavi'],
+  dl:['New Delhi','Dwarka','Rohini','Saket','Noida'],
+  kl:['Thiruvananthapuram','Kochi','Kozhikode','Thrissur','Kollam'],
+  ap:['Vijayawada','Visakhapatnam','Tirupati','Guntur','Kakinada'],
+  ts:['Hyderabad','Warangal','Nizamabad','Karimnagar','Khammam'],
+  gj:['Ahmedabad','Surat','Vadodara','Rajkot','Gandhinagar'],
+  up:['Lucknow','Agra','Kanpur','Varanasi','Meerut','Allahabad'],
+  wb:['Kolkata','Howrah','Durgapur','Siliguri','Asansol'],
+  pb:['Chandigarh','Amritsar','Ludhiana','Jalandhar','Patiala'],
+  rj:['Jaipur','Jodhpur','Udaipur','Kota','Ajmer'],
+  
+};
+function populateCity() {
+  const s = document.getElementById('incidentState').value;
+  const c = document.getElementById('incidentCity');
+  if (s && cityMap[s]) {
+    c.innerHTML = '<option value="">— Select city —</option>' +
+      cityMap[s].map(x=>`<option>${x}</option>`).join('');
+  } else {
+    c.innerHTML = '<option value="">— Select state first —</option>';
+  }
+}
+
+/* ── Severity ── */
+let severity = '';
+function setSeverity(level, el) {
+  document.querySelectorAll('.sev-btn').forEach(b=>b.className='sev-btn');
+  el.classList.add('selected-'+level);
+  severity = level;
+  document.getElementById('severityVal').value = level;
+}
+
+/* ── File upload ── */
+let uploadedFiles = [];
+function handleFiles(input) {
+  const newFiles = Array.from(input.files);
+  const allowed  = 5 - uploadedFiles.length;
+  const toAdd    = newFiles.slice(0, allowed);
+  uploadedFiles  = [...uploadedFiles, ...toAdd];
+  renderFiles();
+}
+function renderFiles() {
+  const list = document.getElementById('fileList');
+  list.innerHTML = uploadedFiles.map((f,i)=>
+    `<div class="upload-tag">
+       📎 ${f.name.length>20?f.name.slice(0,18)+'…':f.name}
+       <button onclick="removeFile(${i})">✕</button>
+     </div>`
+  ).join('');
+}
+function removeFile(i) { uploadedFiles.splice(i,1); renderFiles(); }
+
+/* ── Anonymous toggle ── */
+let isAnon = false;
+function toggleAnon() {
+  isAnon = !isAnon;
+  document.getElementById('anonToggle').classList.toggle('on', isAnon);
+  document.getElementById('identitySection').style.display = isAnon ? 'none' : 'block';
+}
+
+/* ── Steps ── */
+let currentStep = 1;
+const totalSteps = 4;
+
+function showStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+
+  for(let i=1;i<=4;i++){
+    const num = document.getElementById('sn'+i);
+    const lab = document.getElementById('sl'+i);
+    if(i < n){ num.className='step-num done'; lab.className='step-label done'; num.textContent='✓'; }
+    else if(i===n){ num.className='step-num active'; lab.className='step-label active'; num.textContent=i; }
+    else{ num.className='step-num'; lab.className='step-label'; num.textContent=i; }
+    if(i<4){ document.getElementById('line'+i).className = i<n ? 'step-line done':'step-line'; }
+  }
+
+  const pct = Math.round((n/totalSteps)*100);
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('btnBack').style.display = n>1 ? 'block':'none';
+  const nextBtn = document.getElementById('btnNext');
+  if(n===4){ nextBtn.textContent='🚨 Submit Complaint'; nextBtn.className='btn-next danger'; }
+  else{ nextBtn.textContent='Continue →'; nextBtn.className='btn-next'; }
+
+  if(n===4) buildSummary();
+  currentStep = n;
+}
+
+function nextStep() {
+  if(!validateStep(currentStep)) return;
+  if(currentStep < totalSteps){ showStep(currentStep+1); window.scrollTo({top:0,behavior:'smooth'}); }
+  else{ submitComplaint(); }
+}
+function prevStep() {
+  if(currentStep>1){ showStep(currentStep-1); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+/* ── Validation ── */
+function showErr(id, show) {
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle('show', show);
+}
+function markField(id, err) {
+  const el = document.getElementById(id);
+  if(el){ el.classList.toggle('error', err); }
+}
+
+function validateStep(step) {
+  let ok = true;
+  if(step===1){
+    const type = document.getElementById('complaintType').value;
+    const date = document.getElementById('incidentDate').value;
+    const state= document.getElementById('incidentState').value;
+    const city = document.getElementById('incidentCity').value;
+    const sev  = document.getElementById('severityVal').value;
+    showErr('err-type', !type);     markField('complaintType', !type);
+    showErr('err-date', !date);     markField('incidentDate', !date);
+    showErr('err-state',!state);    markField('incidentState',!state);
+    showErr('err-city', !city);     markField('incidentCity', !city);
+    showErr('err-severity',!sev);
+    if(!type||!date||!state||!city||!sev) ok=false;
+  }
+  if(step===2){
+    const desc = document.getElementById('description').value.trim();
+    const tooShort = desc.length < 30;
+    showErr('err-desc', !desc||tooShort); markField('description',!desc||tooShort);
+    if(!desc||tooShort) ok=false;
+  }
+  if(step===4){
+    if(!isAnon){
+      const name  = document.getElementById('yourName').value.trim();
+      const phone = document.getElementById('yourPhone').value.trim();
+      const phoneOk = /^\d{10}$/.test(phone);
+      showErr('err-name',!name);  markField('yourName',!name);
+      showErr('err-phone',!phoneOk); markField('yourPhone',!phoneOk);
+      if(!name||!phoneOk) ok=false;
+    }
+    const c1=document.getElementById('consent1').checked;
+    const c2=document.getElementById('consent2').checked;
+    showErr('err-consent',!c1||!c2);
+    if(!c1||!c2) ok=false;
+  }
+  return ok;
+}
+
+/* ── Summary ── */
+const typeLabels = {
+  'drunk-driving':'Drunk Driving','speeding':'Over Speeding','signal-jump':'Red Signal Jumping',
+  'wrong-side':'Wrong Side Driving','no-helmet':'No Helmet / Seatbelt','dangerous':'Dangerous Driving',
+  'triple':'Triple Riding','racing':'Road Racing / Stunts','mobile-driving':'Mobile While Driving',
+  'bribe':'Bribe / Illegal Collection','excess-fine':'Excess Fine Charged','harassment':'Harassment',
+  'illegal-seizure':'Illegal Vehicle Seizure','no-receipt':'Fine Without Receipt','false-challan':'False Challan',
+  'pothole':'Dangerous Pothole','broken-signal':'Broken Traffic Signal','missing-sign':'Missing Road Sign',
+  'illegal-speedbreaker':'Illegal Speed Breaker','encroachment':'Road Encroachment',
+};
+const sevLabel = {low:'🟡 Low', medium:'🟠 Medium', high:'🔴 High'};
+
+function buildSummary() {
+  const type  = typeLabels[document.getElementById('complaintType').value] || '—';
+  const date  = document.getElementById('incidentDate').value || '—';
+  const time  = document.getElementById('incidentTime').value || '—';
+  const state = document.getElementById('incidentState').selectedOptions[0]?.text || '—';
+  const city  = document.getElementById('incidentCity').value || '—';
+  const land  = document.getElementById('landmark').value || '—';
+  const sev   = sevLabel[severity] || '—';
+  const files = uploadedFiles.length;
+
+  document.getElementById('summaryContent').innerHTML =
+    `<table style="width:100%;border-collapse:collapse">
+      ${row('Type', type)} ${row('Date & Time', date+' at '+time)}
+      ${row('Location', city+', '+state)} ${row('Landmark', land)}
+      ${row('Severity', sev)} ${row('Evidence files', files+' uploaded')}
+      ${row('Submission', isAnon?'Anonymous':'With identity')}
+    </table>`;
+}
+function row(label,val){
+  return `<tr><td style="padding:.25rem .5rem;color:var(--muted);font-size:.8rem;white-space:nowrap;width:40%">${label}</td>
+          <td style="padding:.25rem .5rem;color:var(--heading);font-size:.82rem">${val}</td></tr>`;
+}
+
+/* ── Submit ── */
+function generateId() {
+  const now = new Date();
+  const yy  = now.getFullYear();
+  const rnd = Math.floor(100000+Math.random()*900000);
+  return `DL-${yy}-${rnd}`;
+}
+async function submitComplaint() {
+  const id = generateId();
+
+  const payload = {
+    complaint_id:   id,
+    complaint_type: selectedType,
+    category:       document.getElementById('complaintType').value,
+    severity:       severity,
+    incident_date:  document.getElementById('incidentDate').value,
+    incident_time:  document.getElementById('incidentTime').value,
+    state:          document.getElementById('incidentState').selectedOptions[0]?.text || '',
+    city:           document.getElementById('incidentCity').value,
+    landmark:       document.getElementById('landmark').value,
+    description:    document.getElementById('description').value,
+    witnesses:      document.getElementById('witnesses').value,
+    authority:      document.getElementById('authority').value,
+    vehicle_number: document.getElementById('vehicleNum')?.value   || '',
+    vehicle_type:   document.getElementById('vehicleType')?.value  || '',
+    officer_badge:  document.getElementById('officerBadge')?.value || '',
+    police_station: document.getElementById('policeStation')?.value|| '',
+    fine_demanded:  document.getElementById('fineAmount')?.value   || '',
+    legal_fine:     document.getElementById('legalFine')?.value    || '',
+    footage:        document.getElementById('footageAvail').value,
+    ref_number:     document.getElementById('refNumber').value,
+    is_anonymous:   isAnon,
+    your_name:      document.getElementById('yourName')?.value     || '',
+    your_phone:     document.getElementById('yourPhone')?.value    || '',
+    your_email:     document.getElementById('yourEmail')?.value    || '',
+    aadhaar_last4:  document.getElementById('aadhaar')?.value      || '',
+  };
+
+  try {
+    const res  = await fetch('/submit-complaint/', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('complaintIdDisplay').textContent = data.complaint_id;
+      document.getElementById('successScreen').classList.add('show');
+    } else {
+      alert('Submission failed: ' + data.error);
+    }
+  } catch (err) {
+    alert('Network error — is the server running?');
+  }
+}
+
+function resetForm() {
+  document.getElementById('successScreen').classList.remove('show');
+  showStep(1);
+  // reset fields
+  document.querySelectorAll('input,select,textarea').forEach(el=>{ if(el.type!=='file') el.value=''; });
+  document.querySelectorAll('.error').forEach(el=>el.classList.remove('error'));
+  document.querySelectorAll('.field-error.show').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('.sev-btn').forEach(b=>b.className='sev-btn');
+  severity=''; uploadedFiles=[]; renderFiles(); isAnon=false;
+  document.getElementById('anonToggle').classList.remove('on');
+  document.getElementById('identitySection').style.display='block';
+  document.getElementById('fileList').innerHTML='';
+  document.getElementById('consent1').checked=false;
+  document.getElementById('consent2').checked=false;
+}
+
+function copyId() {
+  const id = document.getElementById('complaintIdDisplay').textContent;
+  navigator.clipboard.writeText(id).then(()=>alert('Complaint ID copied: '+id));
+}
+
+// Set today as default date, max = today
+const todayStr = new Date().toISOString().split('T')[0];
+document.getElementById('incidentDate').value = todayStr;
+document.getElementById('incidentDate').max   = todayStr;
+</script>
+
+</body>
+</html>

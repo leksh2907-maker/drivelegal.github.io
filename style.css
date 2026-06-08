@@ -1,0 +1,283 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial,sans-serif;
+
+    background:#020617;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+
+
+/* NAVBAR */
+
+.navbar{
+
+    width:100%;
+
+    height:80px;
+
+    background:rgba(0,0,0,0.5);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 8%;
+
+    position:fixed;
+
+    top:0;
+
+    z-index:1000;
+}
+
+
+.logo{
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:#38bdf8;
+}
+
+
+nav{
+
+    display:flex;
+
+    gap:30px;
+}
+
+
+nav a{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:18px;
+
+    transition:0.3s;
+}
+
+
+nav a:hover{
+
+    color:#38bdf8;
+}
+
+
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 20px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.7),
+    rgba(0,0,0,0.7)),
+
+    linear-gradient(
+    to right,
+    #020617,
+    #0f172a);
+}
+
+
+.hero-content{
+
+    width:100%;
+
+    max-width:900px;
+}
+
+
+.hero h1{
+
+    font-size:70px;
+
+    line-height:1.2;
+
+    margin-bottom:25px;
+}
+
+
+.hero p{
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#cbd5e1;
+
+    margin-bottom:35px;
+}
+
+
+
+/* LANGUAGE */
+
+#language{
+
+    width:220px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+
+    font-size:18px;
+
+    background:#1e293b;
+
+    color:white;
+}
+
+
+
+/* BUTTON */
+
+#micButton{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#38bdf8;
+
+    color:black;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+
+#micButton:hover{
+
+    transform:scale(1.05);
+
+    background:white;
+}
+
+
+
+/* STATUS */
+
+#status{
+
+    margin-top:25px;
+
+    font-size:20px;
+
+    color:#38bdf8;
+}
+
+
+
+/* CHAT */
+
+#messages{
+
+    margin-top:40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+}
+
+
+.message{
+
+    padding:20px;
+
+    border-radius:18px;
+
+    max-width:80%;
+
+    line-height:1.7;
+
+    font-size:18px;
+}
+
+
+.user{
+
+    background:#1e293b;
+
+    align-self:flex-end;
+}
+
+
+.ai{
+
+    background:#0ea5e9;
+
+    color:black;
+
+    align-self:flex-start;
+}
+
+
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero h1{
+
+        font-size:42px;
+    }
+
+    .hero p{
+
+        font-size:18px;
+    }
+
+    .navbar{
+
+        padding:0 20px;
+    }
+
+    .logo{
+
+        font-size:24px;
+    }
+}
